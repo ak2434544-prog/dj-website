@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dibyoyoti Kundu — CS Student</title>
+<title>Dibyojyoti Kundu — CS Student</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -46,10 +46,22 @@ body{
 }
 
 /* ============================================================
+   POUR SCROLL LIQUID CANVAS
+   ============================================================ */
+#pourCanvas{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  z-index:2;
+  pointer-events:none;
+}
+
+/* ============================================================
    AMBIENT BACKGROUND
    ============================================================ */
 .grain{
-  position:fixed; inset:0; z-index:1; pointer-events:none; opacity:0.05; mix-blend-mode:overlay;
+  position:fixed; inset:0; z-index:3; pointer-events:none; opacity:0.05; mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -74,7 +86,7 @@ body{
 .cursor-glow{
   position:fixed; width:280px; height:280px; border-radius:50%;
   background: radial-gradient(circle, rgba(200,29,51,0.14) 0%, transparent 70%);
-  pointer-events:none; z-index:2; transform:translate(-50%,-50%);
+  pointer-events:none; z-index:1; transform:translate(-50%,-50%);
   transition: opacity 0.3s ease;
   will-change:transform;
 }
@@ -83,7 +95,7 @@ body{
    GLASS PANEL
    ============================================================ */
 .glass{
-  background: linear-gradient(155deg, rgba(28,25,23,0.55), rgba(10,9,8,0.55));
+  background: linear-gradient(155deg, rgba(28,25,23,0.62), rgba(10,9,8,0.65));
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   border: 1px solid var(--border);
@@ -254,53 +266,6 @@ section{ position:relative; z-index:5; padding: 130px 8vw; }
 .work-stack span:not(:last-child)::after{ content:'/'; margin-left:8px; color:var(--grey-dim); }
 
 /* ============================================================
-   MUSIC CORNER
-   ============================================================ */
-.music-section{ display:flex; justify-content:center; }
-.music-panel{
-  width:min(680px, 100%); padding:44px; display:flex; align-items:center; gap:44px;
-  position:relative; overflow:hidden;
-}
-@media (max-width:700px){ .music-panel{ flex-direction:column; gap:28px; padding:34px 26px; } }
-
-.gramophone{ flex-shrink:0; width:200px; height:200px; position:relative; }
-.gramophone svg{ width:100%; height:100%; overflow:visible; }
-.disc-group{ transform-origin: 100px 100px; }
-.disc-group.spinning{ animation: spin 3.2s linear infinite; }
-@keyframes spin{ from{ transform:rotate(0deg);} to{ transform:rotate(360deg);} }
-.tonearm{ transform-origin: 168px 46px; transition: transform 0.6s var(--ease); }
-.tonearm.playing{ transform: rotate(22deg); }
-
-.music-info{ flex:1; min-width:0; }
-.music-eyebrow{ font-family:var(--font-mono); font-size:11px; letter-spacing:2.5px; color:var(--red-glow); text-transform:uppercase; margin-bottom:10px; }
-.track-title{ font-family:var(--font-display); font-size:1.8rem; letter-spacing:0.5px; color:var(--grey-light); text-transform:uppercase; }
-.track-artist{ font-family:var(--font-mono); font-size:12.5px; color:var(--grey); margin-top:4px; letter-spacing:0.5px; }
-
-.music-controls{ display:flex; align-items:center; gap:16px; margin-top:26px; }
-.play-btn{
-  width:52px; height:52px; border-radius:50%; border:1px solid var(--border-red); background:transparent;
-  display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.3s var(--ease); flex-shrink:0;
-}
-.play-btn:hover{ background:var(--red-glow); border-color:var(--red-glow); box-shadow:0 0 24px rgba(255,58,82,0.4); }
-.play-btn svg{ width:16px; height:16px; fill:var(--grey-light); transition:fill 0.3s var(--ease); }
-.play-btn:hover svg{ fill:var(--black); }
-
-.eq-bars{ display:flex; align-items:flex-end; gap:3px; height:22px; }
-.eq-bars span{ width:3px; background:var(--red-glow); border-radius:2px; height:6px; opacity:0.5; transition:opacity 0.3s; }
-.eq-bars.playing span{ opacity:1; animation: eq 0.9s ease-in-out infinite; }
-.eq-bars span:nth-child(1){ animation-delay:0s; }
-.eq-bars span:nth-child(2){ animation-delay:0.15s; }
-.eq-bars span:nth-child(3){ animation-delay:0.3s; }
-.eq-bars span:nth-child(4){ animation-delay:0.45s; }
-@keyframes eq{ 0%,100%{ height:6px; } 50%{ height:22px; } }
-
-.track-progress{ margin-top:20px; height:2px; background:var(--border); border-radius:2px; overflow:hidden; }
-.track-progress-fill{ height:100%; width:0%; background:var(--red-glow); box-shadow:0 0 8px var(--red-glow); }
-
-.music-note{ font-family:var(--font-mono); font-size:11px; color:var(--grey-dim); margin-top:18px; line-height:1.6; }
-.music-note:hover{ color:var(--red-glow); }
-
-/* ============================================================
    CONTACT / FOOTER
    ============================================================ */
 .contact{ text-align:center; padding-top:100px; padding-bottom:60px; }
@@ -335,6 +300,8 @@ footer{ text-align:center; padding: 40px 8vw 50px; font-family:var(--font-mono);
 </head>
 <body>
 
+<canvas id="pourCanvas"></canvas>
+
 <div class="grain"></div>
 <div class="hairline-grid"></div>
 <div class="glow-orb one"></div>
@@ -348,12 +315,10 @@ footer{ text-align:center; padding: 40px 8vw 50px; font-family:var(--font-mono);
   <nav>
     <ul>
       <li><a href="#about">About</a></li>
-      <li><a href="#sound">Sound</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
   <div class="nav-socials">
-    <!-- Replace href values below with your real profile links -->
     <a href="https://github.com/dibyojyotioffcial2008" target="_blank" rel="noopener" aria-label="GitHub">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.66.5 12.02c0 5.1 3.29 9.42 7.86 10.96.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.55-3.88-1.55-.52-1.34-1.28-1.7-1.28-1.7-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.77.12 3.06.74.81 1.18 1.84 1.18 3.1 0 4.44-2.7 5.42-5.27 5.7.42.36.78 1.08.78 2.18 0 1.57-.02 2.84-.02 3.23 0 .31.21.67.8.56A10.53 10.53 0 0 0 23.5 12C23.5 5.66 18.35.5 12 .5Z"/></svg>
     </a>
@@ -375,7 +340,7 @@ footer{ text-align:center; padding: 40px 8vw 50px; font-family:var(--font-mono);
 <section class="hero" id="hero">
   <div class="eyebrow">CS Undergrad · Freshman Year</div>
   <h1 class="hero-name" id="heroName">
-    <div class="line">DIBYOYOTI</div>
+    <div class="line">DIBYOJYOTI</div>
     <div class="line">KUNDU</div>
   </h1>
   <p class="hero-sub">
@@ -426,72 +391,6 @@ footer{ text-align:center; padding: 40px 8vw 50px; font-family:var(--font-mono);
   </div>
 </section>
 
-<!-- ============================== MUSIC CORNER ============================== -->
-<section id="sound" class="music-section">
-  <div class="music-panel glass float-tilt reveal">
-    <div class="gramophone">
-      <svg viewBox="0 0 220 220">
-        <defs>
-          <radialGradient id="discGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#2a2624"/>
-            <stop offset="70%" stop-color="#151311"/>
-            <stop offset="100%" stop-color="#0a0908"/>
-          </radialGradient>
-          <linearGradient id="hornGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#c81d33"/>
-            <stop offset="100%" stop-color="#5c0f1c"/>
-          </linearGradient>
-        </defs>
-
-        <!-- base -->
-        <ellipse cx="100" cy="185" rx="88" ry="10" fill="#0a0908" opacity="0.5"/>
-        <rect x="20" y="150" width="160" height="30" rx="8" fill="#1c1917" stroke="#3a3532" stroke-width="1"/>
-
-        <!-- disc -->
-        <g class="disc-group" id="discGroup">
-          <circle cx="100" cy="100" r="78" fill="url(#discGrad)" stroke="#3a3532" stroke-width="2"/>
-          <circle cx="100" cy="100" r="62" fill="none" stroke="#2a2624" stroke-width="1"/>
-          <circle cx="100" cy="100" r="48" fill="none" stroke="#2a2624" stroke-width="1"/>
-          <circle cx="100" cy="100" r="34" fill="none" stroke="#2a2624" stroke-width="1"/>
-          <circle cx="100" cy="100" r="20" fill="#c81d33"/>
-          <circle cx="100" cy="100" r="4" fill="#0a0908"/>
-        </g>
-
-        <!-- horn -->
-        <path d="M168 46 C 200 30, 214 55, 205 78 C 198 96, 178 95, 172 80 C 166 66, 158 56, 168 46 Z" fill="url(#hornGrad)" opacity="0.92"/>
-        <ellipse cx="185" cy="60" rx="16" ry="10" fill="#0a0908" opacity="0.4"/>
-
-        <!-- tonearm -->
-        <g class="tonearm" id="tonearm">
-          <circle cx="168" cy="46" r="7" fill="#8b8681"/>
-          <rect x="164" y="46" width="6" height="70" rx="3" fill="#cbc6c0" transform="rotate(18 168 46)"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="music-info">
-      <div class="music-eyebrow">Now Spinning</div>
-      <div class="track-title" id="trackTitle">My Favourite</div>
-      <div class="track-artist" id="trackArtist">looping on this-</div>
-
-      <div class="music-controls">
-        <button class="play-btn" id="playBtn" aria-label="Play music">
-          <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-        <div class="eq-bars" id="eqBars">
-          <span></span><span></span><span></span><span></span>
-        </div>
-      </div>
-
-      <div class="track-progress"><div class="track-progress-fill" id="progressFill"></div></div>
-      <a href="https://music.youtube.com/watch?v=YOUR_VIDEO_ID" target="_blank" rel="noopener" class="music-note" id="ytLink" style="display:inline-block;text-decoration:none;">Open in YouTube Music ↗</a>
-    </div>
-
-    <!-- Hidden YouTube player — swap YOUR_VIDEO_ID above and below for your real track -->
-    <div id="ytPlayer" style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;"></div>
-  </div>
-</section>
-
 <!-- ============================== CONTACT ============================== -->
 <section id="contact" class="contact">
   <h2 class="contact-title">Let's talk<br>and <span class="accent">connect.</span></h2>
@@ -499,11 +398,11 @@ footer{ text-align:center; padding: 40px 8vw 50px; font-family:var(--font-mono);
   <a href="mailto:dibyojyoti.official2008@gmail.com" class="contact-email">dibyojyoti.official2008@gmail.com</a>
 
   <div class="social-row">
-    <a href="https://github.com/yourusername" target="_blank" rel="noopener" class="social-pill glass">
+    <a href="https://github.com/dibyojyotioffcial2008" target="_blank" rel="noopener" class="social-pill glass">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.66.5 12.02c0 5.1 3.29 9.42 7.86 10.96.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.55-3.88-1.55-.52-1.34-1.28-1.7-1.28-1.7-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.77.12 3.06.74.81 1.18 1.84 1.18 3.1 0 4.44-2.7 5.42-5.27 5.7.42.36.78 1.08.78 2.18 0 1.57-.02 2.84-.02 3.23 0 .31.21.67.8.56A10.53 10.53 0 0 0 23.5 12C23.5 5.66 18.35.5 12 .5Z"/></svg>
       GitHub
     </a>
-    <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener" class="social-pill glass">
+    <a href="https://www.linkedin.com/in/dibyojyoti-kundu-2625ba40a/" target="_blank" rel="noopener" class="social-pill glass">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.68H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.29 2.38 4.29 5.48v6.26ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
       LinkedIn
     </a>
@@ -518,7 +417,7 @@ footer{ text-align:center; padding: 40px 8vw 50px; font-family:var(--font-mono);
   </div>
 </section>
 
-<footer>© 2026 DIBYOYOTI KUNDU — BUILT WITH CODE, COFFEE &amp; TOO MANY BROWSER TABS.</footer>
+<footer>© 2026 DIBYOJYOTI KUNDU — BUILT WITH CODE, COFFEE &amp; TOO MANY BROWSER TABS.</footer>
 
 <script>
 /* ============================================================
@@ -631,65 +530,163 @@ footer{ text-align:center; padding: 40px 8vw 50px; font-family:var(--font-mono);
 })();
 
 /* ============================================================
-   MUSIC CORNER — powered by the YouTube IFrame Player API
+   POUR SCROLL — LIQUID FILL & WAVES
    ============================================================ */
 (function(){
-  // 1. Paste your YouTube video ID here (the part after "v=" in the URL).
-  //    Works with any regular YouTube link or a YouTube Music link — same ID.
-  const YOUTUBE_VIDEO_ID = 'x5jfluo1_Yc';
+  const canvas = document.getElementById('pourCanvas');
+  const ctx = canvas.getContext('2d');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const playBtn = document.getElementById('playBtn');
-  const playIcon = document.getElementById('playIcon');
-  const disc = document.getElementById('discGroup');
-  const tonearm = document.getElementById('tonearm');
-  const eq = document.getElementById('eqBars');
-  const progressFill = document.getElementById('progressFill');
-  let ytPlayer = null;
-  let progressTimer = null;
+  let w = 0;
+  let h = 0;
+  let currentLevel = 0;
+  let targetLevel = 0;
+  let lastScrollY = window.scrollY;
+  let slosh = 0;
+  let phase = 0;
 
-  const pauseSVG = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
-  const playSVG = '<path d="M8 5v14l11-7z"/>';
+  // Ambient rising micro-bubbles inside the liquid
+  const bubbles = Array.from({ length: 26 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 1.5 + Math.random() * 3.2,
+    speed: 0.0012 + Math.random() * 0.0022,
+    wobble: Math.random() * Math.PI * 2
+  }));
 
-  function setPlayingUI(playing){
-    disc.classList.toggle('spinning', playing);
-    tonearm.classList.toggle('playing', playing);
-    eq.classList.toggle('playing', playing);
-    playIcon.innerHTML = playing ? pauseSVG : playSVG;
+  function resize(){
+    const dpr = window.devicePixelRatio || 1;
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
 
-    clearInterval(progressTimer);
-    if(playing){
-      progressTimer = setInterval(()=>{
-        if(ytPlayer && ytPlayer.getDuration && ytPlayer.getDuration() > 0){
-          const pct = (ytPlayer.getCurrentTime() / ytPlayer.getDuration()) * 100;
-          progressFill.style.width = pct + '%';
-        }
-      }, 500);
+  function updateScrollTarget(){
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min(Math.max(window.scrollY / docHeight, 0), 1) : 0;
+    const delta = window.scrollY - lastScrollY;
+    lastScrollY = window.scrollY;
+
+    // Add wave slosh energy proportional to scroll speed
+    slosh = Math.min(Math.max(slosh + delta * 0.14, -36), 36);
+    targetLevel = progress;
+  }
+
+  window.addEventListener('scroll', updateScrollTarget, { passive: true });
+  updateScrollTarget();
+
+  function drawWaveLayer(surfaceY, amp1, freq1, speed1, amp2, freq2, speed2, fillStyle, strokeStyle){
+    ctx.beginPath();
+    ctx.moveTo(0, h);
+
+    const step = 12;
+    for(let x = 0; x <= w + step; x += step){
+      const yOffset =
+        Math.sin(x * freq1 + phase * speed1) * amp1 +
+        Math.cos(x * freq2 - phase * speed2) * amp2;
+      ctx.lineTo(x, surfaceY + yOffset);
+    }
+
+    ctx.lineTo(w, h);
+    ctx.closePath();
+    ctx.fillStyle = fillStyle;
+    ctx.fill();
+
+    if(strokeStyle){
+      ctx.beginPath();
+      for(let x = 0; x <= w + step; x += step){
+        const yOffset =
+          Math.sin(x * freq1 + phase * speed1) * amp1 +
+          Math.cos(x * freq2 - phase * speed2) * amp2;
+        if(x === 0) ctx.moveTo(x, surfaceY + yOffset);
+        else ctx.lineTo(x, surfaceY + yOffset);
+      }
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
     }
   }
 
-  // Load the YouTube IFrame API script, then build the hidden player.
-  const tag = document.createElement('script');
-  tag.src = 'https://www.youtube.com/iframe_api';
-  document.head.appendChild(tag);
+  function animate(){
+    ctx.clearRect(0, 0, w, h);
 
-  window.onYouTubeIframeAPIReady = function(){
-    ytPlayer = new YT.Player('ytPlayer', {
-      height: '1',
-      width: '1',
-      videoId: YOUTUBE_VIDEO_ID,
-      playerVars: { playsinline: 1 },
-      events: {
-        onStateChange: (e)=> setPlayingUI(e.data === YT.PlayerState.PLAYING)
+    // Smoothly interpolate liquid height & decay scroll slosh
+    currentLevel += (targetLevel - currentLevel) * 0.08;
+    slosh *= 0.92;
+    if(!reduced){
+      phase += 0.035 + Math.abs(slosh) * 0.002;
+    }
+
+    if(currentLevel > 0.001){
+      // Keep a tiny margin at 100% so the top wave crest stays visible
+      const fillHeight = currentLevel * (h * 0.96);
+      const surfaceY = h - fillHeight;
+      const dynamicAmp = (reduced ? 2 : 7) + Math.abs(slosh) * 0.55;
+
+      // Back wave (deeper crimson shadow)
+      drawWaveLayer(
+        surfaceY - 4,
+        dynamicAmp * 0.85,
+        0.0055,
+        0.85,
+        dynamicAmp * 0.45,
+        0.011,
+        1.1,
+        'rgba(92, 15, 28, 0.34)',
+        null
+      );
+
+      // Front wave gradient
+      const liquidGrad = ctx.createLinearGradient(0, surfaceY, 0, h);
+      liquidGrad.addColorStop(0, 'rgba(200, 29, 51, 0.28)');
+      liquidGrad.addColorStop(0.35, 'rgba(130, 18, 34, 0.34)');
+      liquidGrad.addColorStop(1, 'rgba(42, 7, 13, 0.46)');
+
+      drawWaveLayer(
+        surfaceY,
+        dynamicAmp,
+        0.007,
+        1.2,
+        dynamicAmp * 0.5,
+        0.014,
+        0.9,
+        liquidGrad,
+        'rgba(255, 58, 82, 0.55)'
+      );
+
+      // Rising bubbles below the liquid surface
+      if(!reduced){
+        for(let i = 0; i < bubbles.length; i++){
+          const b = bubbles[i];
+          b.y -= b.speed + Math.abs(slosh) * 0.00015;
+          b.wobble += 0.03;
+
+          if(b.y < 0){
+            b.y = 1;
+            b.x = Math.random();
+          }
+
+          const bx = b.x * w + Math.sin(b.wobble) * 6;
+          const by = surfaceY + 14 + b.y * Math.max(0, fillHeight - 14);
+
+          if(by < h && by > surfaceY + 8){
+            ctx.beginPath();
+            ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 110, 128, 0.22)';
+            ctx.fill();
+          }
+        }
       }
-    });
-  };
+    }
 
-  playBtn.addEventListener('click', ()=>{
-    if(!ytPlayer || !ytPlayer.getPlayerState) return;
-    const state = ytPlayer.getPlayerState();
-    if(state === YT.PlayerState.PLAYING){ ytPlayer.pauseVideo(); }
-    else { ytPlayer.playVideo(); }
-  });
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
 })();
 </script>
 
